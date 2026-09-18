@@ -1,42 +1,49 @@
-# Electron Density Difference Data for 112 Molecular Systems
+# 112 个分子体系的电子密度差分数据
 
-This repository provides electron density difference cloud data for 112 molecular systems.
+本仓库收录了 112 个分子体系的结构文件及电子密度差分数据。
 
-## Download
+## 仓库中的文件
 
-The dataset is distributed as six split ZIP parts in the GitHub Release because the original archive is approximately 2.8 GB.
+`diz_diff_100/all_successful_112_merged_by_natoms/` 保留了原始目录结构，其中包括：
 
-Download both files from the latest Release:
+- 112 个分子体系的 CIF 结构文件；
+- 1 个汇总 CSV 文件。
 
-- `all_successful_112_merged_by_natoms.zip.part-00`
-- `all_successful_112_merged_by_natoms.zip.part-01`
-- `all_successful_112_merged_by_natoms.zip.part-02`
-- `all_successful_112_merged_by_natoms.zip.part-03`
-- `all_successful_112_merged_by_natoms.zip.part-04`
-- `all_successful_112_merged_by_natoms.zip.part-05`
+由于电子密度差分文件体积较大，文件名中含 `diff` 的文件（例如 `CHGCAR_diff`）没有直接提交到 Git 仓库。这些文件已完整收录在 [v1.0.0 数据分卷](../../releases/tag/v1.0.0) 中。
 
-## Reconstruct the ZIP archive
+## 下载完整数据
 
-### macOS or Linux
+请进入 [v1.0.0 发布页面](../../releases/tag/v1.0.0)，下载以下 6 个分卷：
+
+```text
+all_successful_112_merged_by_natoms.zip.part-00
+all_successful_112_merged_by_natoms.zip.part-01
+all_successful_112_merged_by_natoms.zip.part-02
+all_successful_112_merged_by_natoms.zip.part-03
+all_successful_112_merged_by_natoms.zip.part-04
+all_successful_112_merged_by_natoms.zip.part-05
+```
+
+请不要下载页面中的 `Source code (zip)` 来代替数据分卷；源代码压缩包不包含大型差分文件。
+
+## 合并分卷
+
+macOS 或 Linux：
 
 ```bash
 cat all_successful_112_merged_by_natoms.zip.part-* > all_successful_112_merged_by_natoms.zip
 ```
 
-### Windows Command Prompt
+Windows 命令提示符：
 
 ```bat
 copy /b all_successful_112_merged_by_natoms.zip.part-00+all_successful_112_merged_by_natoms.zip.part-01+all_successful_112_merged_by_natoms.zip.part-02+all_successful_112_merged_by_natoms.zip.part-03+all_successful_112_merged_by_natoms.zip.part-04+all_successful_112_merged_by_natoms.zip.part-05 all_successful_112_merged_by_natoms.zip
 ```
 
-Verify the reconstructed archive with SHA-256:
+合并后的完整 ZIP 文件 SHA-256 校验值为：
 
 ```text
 45606b4360e4e01db06cbc93a629ff3aab53db924ac0d4d09323d4d92016bca3
 ```
 
-See `SHA256SUMS.txt` for checksums of the individual parts.
-
-## 中文说明
-
-本仓库收录了 112 个分子体系的电子密度差分云数据。由于原始 ZIP 文件约为 2.8 GB，数据在 GitHub Release 中拆分为六个分卷。请下载全部分卷，并按照上面的命令合并还原。
+各分卷的校验值见 `SHA256SUMS.txt`。
