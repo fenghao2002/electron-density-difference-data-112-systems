@@ -7,9 +7,10 @@
 `diz_diff_100/all_successful_112_merged_by_natoms/` 保留了原始目录结构，其中包括：
 
 - 112 个分子体系的 CIF 结构文件；
-- 1 个汇总 CSV 文件。
+- 112 个与分子体系一一对应的 `*_atom_diff_density_sorted.csv` 文件；
+- 1 个汇总 `manifest.csv` 文件。
 
-由于电子密度差分文件体积较大，文件名中含 `diff` 的文件（例如 `CHGCAR_diff`）没有直接提交到 Git 仓库。这些文件已完整收录在 [v1.0.0 数据分卷](../../releases/tag/v1.0.0) 中。
+由于 `CHGCAR_diff` 电子密度差分文件体积较大，这些大型文件没有直接提交到 Git 仓库。各体系的 CIF 和 CSV 文件可以直接在仓库中查看；`CHGCAR_diff` 文件已完整收录在 [v1.0.0 数据分卷](../../releases/tag/v1.0.0) 中。
 
 ## 下载完整数据
 
